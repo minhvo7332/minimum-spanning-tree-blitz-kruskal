@@ -11,6 +11,9 @@ its minimum spanning tree, or `-1` when the graph is not connected.
 
 - Grading channel (per the kit's `RULES.txt`): the graph is read from
   `/input/<id>.in` and the answer is written to `/output/<id>.out`.
+  The directories come from `MAKEFUN_INPUT_DIR` /
+  `MAKEFUN_OUTPUT_DIR` when set (the process driver's host mounts),
+  defaulting to `/input` / `/output` in the container.
   A stdin/stdout fallback is kept in `main.py` for local testing only.
 - Input: first line `n m`, then `m` lines `u v w` (0-based vertices,
   `0 <= w < 2**62`). `n` is at least 1; a one-vertex graph scores `0`.

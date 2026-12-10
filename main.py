@@ -66,8 +66,14 @@ def mst_total(data):
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The grader mounts the case at /input and collects /output; on the
+    # process driver those mounts are host directories named by env vars
+    # (MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR), so read the env first and
+    # fall back to the container paths. A fixed absolute path would read
+    # a stale directory on the process driver and write where the grader
+    # never collects.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = []
     try:
         names = os.listdir(in_dir)
